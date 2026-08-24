@@ -63,6 +63,27 @@ Download and Install
 
 Install the latest stable release with ``pip install bottle`` or download `bottle.py`__ (unstable) into your project directory. There are no hard dependencies other than the Python standard library.
 
+
+Cython verification (local only)
+--------------------------------
+
+This repository tracks upstream bottle and, as a local-only check, verifies that
+``bottle.py`` compiles and passes its test suite under `Cython <https://cython.org/>`_.
+This is a build-time proof, not a shipped deliverable — no compiled artifact is
+ever kept, so the canonical pure-Python ``bottle.py`` is always the importable
+module and documented invocations such as ``python -m bottle`` keep working::
+
+    make cython      # compile bottle.py to a .so, run the suite against it, then clean up
+    make cyclean     # remove only the Cython build artifacts (leaves build/venv intact)
+
+``make cython`` builds ``bottle.py`` to ``bottle.<tag>.so``, runs the pytest suite
+against the compiled module, then removes the ``.so`` (and the generated ``bottle.c``).
+Cleanup is guaranteed on every path — success, test failure, build failure, or
+interruption (``Ctrl-C``) — via an ``EXIT``/``INT``/``TERM`` trap, so ``bottle.py`` is
+always restored and ``python -m bottle`` stays working.
+Requires Cython and setuptools in the active environment.
+
+
 License
 -------
 

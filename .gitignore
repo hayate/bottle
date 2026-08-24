@@ -7,6 +7,20 @@
 *.*~
 __pycache__
 
+# Cython build artifacts (generated, not committed)
+*.so
+bottle.c
+
+# virtualenv
+.venv/
+
+# Reasonix runtime state (sessions, tasks, leases) — machine/session-specific
+.reasonix/
+
+# Session-specific Reasonix permissions (may contain machine-local paths and
+# destructive-scope grants); keep out of version control
+reasonix.toml
+
 dist/
 build/
 MANIFEST
